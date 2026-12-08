@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sign up</title>
+  <style>
+    :root {
+      --bg: #101018;
+      --ink: #f5f6f8;
+      --blue: #5095f4;
+      --placeholder: #d6d7de;
+      --muted: #9a9aa2;
+      --field: #1f1f29;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #000;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font-family: inherit; }
+
+    #viewport {
+      min-height: 100%;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background: #000;
+      overflow: hidden;
+    }
+
+    #frame {
+      position: relative;
+      overflow: hidden;
+    }
+
+    #stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 472px;
+      height: 1024px;
+      background: var(--bg);
+      transform-origin: top left;
+      overflow: hidden;
+    }
+
+    .topwash {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 472px;
+      height: 114px;
+      background: #000;
+    }
+
+    .status-left,
+    .status-right,
+    .wave {
+      position: absolute;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .status-left { left: 44px; top: 18px; width: 101px; height: 28px; }
+    .status-right { left: 340px; top: 16px; width: 100px; height: 30px; }
+    .phone-status.status-left { width: 116px; }
+    .phone-status.status-right { left: 330px; width: 110px; }
+
+    .screen { position: absolute; inset: 0; }
+    .screen[hidden] { display: none; }
+
+    .gate-note {
+      position: absolute;
+      left: 30px;
+      top: 250px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    button.field {
+      border: 0;
+      color: #f4f5f8;
+      font-size: 16.5px;
+      letter-spacing: 0.15px;
+      cursor: pointer;
+    }
+
+    .chev {
+      width: 8px;
+      height: 8px;
+      margin-right: 4px;
+      border-top: 1.6px solid #8d8d98;
+      border-right: 1.6px solid #8d8d98;
+      transform: rotate(45deg);
+    }
+
+    .dial {
+      flex: none;
+      color: #f4f5f8;
+      font-size: 16.5px;
+      letter-spacing: 0.15px;
+    }
+
+    .dial-bar {
+      flex: none;
+      width: 1px;
+      height: 16px;
+      margin: 0 14px;
+      background: #8e8e98;
+    }
+
+    .agree {
+      position: absolute;
+      left: 32px;
+      top: 508px;
+      width: 408px;
+      margin: 0;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: #c8c9d1;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .agree p { margin: 0; }
+
+    .agree label {
+      position: relative;
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+    }
+
+    button.field {
+      justify-content: space-between;
+      appearance: none;
+      background: var(--field);
+    }
+
+    .agree input {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      opacity: 0;
+    }
+
+    .tick {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+
+    .agree input:not(:checked) + .tick {
+      background: transparent;
+      box-shadow: inset 0 0 0 1.5px #8d8d98;
+    }
+
+    .agree input:not(:checked) + .tick svg { opacity: 0; }
+
+    .link {
+      border: 0;
+      padding: 0;
+      background: none;
+      color: var(--blue);
+      font: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .or {
+      position: absolute;
+      left: 120px;
+      top: 808px;
+      width: 232px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #9a9aa4;
+      font-size: 13px;
+      letter-spacing: 1.6px;
+    }
+
+    .or span {
+      flex: 1;
+      height: 1px;
+      background: #3c3c46;
+    }
+
+    .soc {
+      position: absolute;
+      top: 836px;
+      width: 66px;
+      height: 66px;
+      padding: 0;
+      border: 0;
+      background: transparent center / contain no-repeat;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #soc-mail { left: 124px; background-image: url("assets/soc-mail.png"); }
+    #soc-google { left: 202px; background-image: url("assets/soc-google.png"); }
+    #soc-apple { left: 280px; background-image: url("assets/soc-apple.png"); }
+
+    .back {
+      position: absolute;
+      left: 0;
+      top: 62px;
+      width: 52px;
+      height: 52px;
+      padding: 0;
+      border: 0;
+      background: url("assets/back.png") 8px 8px / 34px 40px no-repeat;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .welcome {
+      position: absolute;
+      left: 30px;
+      top: 182px;
+      margin: 0;
+      color: #fff;
+      font-size: 37px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      line-height: 1;
+    }
+
+    .wave { left: 188px; top: 176px; width: 48px; height: 44px; }
+
+    .field {
+      position: absolute;
+      left: 30px;
+      width: 410px;
+      height: 62px;
+      border-radius: 31px;
+      background: var(--field);
+      display: flex;
+      align-items: center;
+      padding: 0 20px 0 18px;
+    }
+
+    .field input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: #f4f5f8;
+      font-size: 16.5px;
+      font-weight: 400;
+      letter-spacing: 0.15px;
+      color-scheme: dark;
+    }
+
+    .field input::placeholder {
+      color: var(--placeholder);
+      opacity: 1;
+    }
+
+    .clear {
+      position: relative;
+      flex: none;
+      width: 16px;
+      height: 16px;
+      margin-left: 10px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #c8c7cc;
+      color: #232227;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .clear[hidden] { display: none; }
+
+    .clear svg {
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      width: 8px;
+      height: 8px;
+      display: block;
+    }
+
+    .clear::after {
+      content: "";
+      position: absolute;
+      inset: -14px;
+    }
+
+    .code-action {
+      position: relative;
+      flex: none;
+      display: inline-grid;
+      place-items: center;
+      margin-left: 10px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--blue);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.1px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .code-action .label,
+    .code-action .spin-wrap {
+      grid-area: 1 / 1;
+    }
+
+    .code-action .label {
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    .code-action.is-loading .label {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .spin-wrap {
+      width: 16px;
+      height: 16px;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity 240ms ease, transform 280ms cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .code-action.is-loading .spin-wrap {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .spin-wrap i {
+      display: block;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid rgba(80, 149, 244, 0.22);
+      border-top-color: #8ec2ff;
+      animation: spin 720ms linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .code-action:disabled {
+      opacity: 1;
+      color: var(--blue);
+      cursor: default;
+    }
+
+    .code-action:not(:disabled) { cursor: pointer; }
+
+    .code-action:not(:disabled):active { opacity: 0.72; }
+
+    .rules {
+      position: absolute;
+      left: 30px;
+      top: 562px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 14.5px;
+      letter-spacing: -0.15px;
+    }
+
+    .rules li {
+      line-height: 17px;
+      white-space: nowrap;
+    }
+
+    .rules li + li { margin-top: 5px; }
+
+    .rules li::before {
+      content: "•";
+      display: inline-block;
+      width: 11px;
+    }
+
+    .pill {
+      position: absolute;
+      left: 30px;
+      width: 410px;
+      height: 62px;
+      border-radius: 999px;
+      border: 1.6px solid transparent;
+      background:
+        linear-gradient(#101018, #101018) padding-box,
+        linear-gradient(90deg, #36dded 0%, #3cb4e6 14%, #4a86e4 30%, #545ed6 46%, #6c46c6 62%, #a444b6 78%, #e06aa8 92%, #e191ae 100%) border-box;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: 0.1px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .pill:active { transform: scale(0.985); }
+
+    #signup { top: 641px; }
+    #phone-login { top: 585px; }
+    #go-email { top: 312px; }
+    #go-phone { top: 390px; }
+
+    .pill:focus-visible,
+    .back:focus-visible,
+    .clear:focus-visible,
+    .code-action:focus-visible,
+    #dlg-ok:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .support {
+      position: absolute;
+      left: 20px;
+      top: 942px;
+      width: 432px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #9aafd0;
+      font-size: 13.5px;
+      letter-spacing: 0.1px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .support[hidden] { display: none; }
+
+    .support svg {
+      flex: none;
+      color: #8eb6ef;
+    }
+
+    .support-link {
+      color: var(--blue);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .support:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .login {
+      position: absolute;
+      left: 0;
+      top: 724px;
+      width: 472px;
+      height: 26px;
+      border: 0;
+      background: transparent;
+      color: var(--blue);
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: -0.15px;
+      line-height: 24px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #fx {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    .burst {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      margin-left: -18px;
+      margin-top: -18px;
+      border-radius: 50%;
+      border: 3px solid rgba(130, 236, 246, 0.95);
+      box-shadow:
+        0 0 0 8px rgba(80, 149, 244, 0.18),
+        0 0 28px 4px rgba(225, 145, 174, 0.45);
+      animation: burst 780ms cubic-bezier(.12, .55, .2, 1) forwards;
+    }
+
+    .burst.soft {
+      border: 0;
+      background: radial-gradient(circle, rgba(255,255,255,.62) 0%, rgba(80,149,244,.3) 34%, rgba(225,145,174,.08) 62%, transparent 72%);
+      box-shadow: none;
+      animation-duration: 700ms;
+    }
+
+    @keyframes burst {
+      0% { transform: scale(0.35); opacity: 0.95; }
+      100% { transform: scale(48); opacity: 0; }
+    }
+
+    .mask {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      background: rgba(0, 0, 0, 0.72);
+    }
+
+    .mask[hidden] { display: none; }
+
+    .dialog {
+      width: 100%;
+      max-width: 352px;
+      padding: 28px 22px 22px;
+      border-radius: 26px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 32%),
+        #1b1b25;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.48);
+      animation: pop 220ms ease;
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .dialog h2 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: #fff;
+    }
+
+    .dialog p {
+      margin: 10px 0 0;
+      color: #c9cad3;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .dialog ul {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .dialog li {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.045);
+      color: #f3f4f7;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    #dlg-ok {
+      display: block;
+      width: 100%;
+      height: 48px;
+      margin-top: 20px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      background:
+        linear-gradient(#1b1b25, #1b1b25) padding-box,
+        linear-gradient(90deg, #36dded 0%, #545ed6 48%, #e191ae 100%) border-box;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #dlg-ok:active { transform: scale(0.985); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .burst { animation-duration: 180ms; }
+      .dialog { animation: none; }
+      .code-action .label,
+      .spin-wrap { transition: none; }
+      .spin-wrap i { animation: none; border-color: #8ec2ff; }
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="frame">
+      <div id="stage">
+        <div class="topwash"></div>
+        <img class="status-left email-status" src="assets/status-left.png" alt="" />
+        <img class="status-right email-status" src="assets/status-right.png" alt="" />
+        <img class="status-left phone-status" src="assets/status-left-phone.png" alt="" hidden />
+        <img class="status-right phone-status" src="assets/status-right-phone.png" alt="" hidden />
+        <button class="back" id="back" type="button" aria-label="Back" hidden></button>
+
+        <h1 class="welcome">Welcome</h1>
+        <img class="wave" src="assets/wave.png" alt="" />
+
+        <section id="screen-gate" class="screen">
+          <p class="gate-note">Choose how to log in</p>
+          <button id="go-email" class="pill" type="button">Email</button>
+          <button id="go-phone" class="pill" type="button">Phone number</button>
+        </section>
+
+        <section id="screen-email" class="screen" hidden>
+        <form id="form" novalidate>
+          <label class="field" style="top:272px">
+            <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" aria-label="Email" placeholder="Enter Email" value="1162006779@qq.com" />
+            <button class="clear" type="button" id="clear-email" aria-label="Clear email">
+              <svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1 1 L7 7 M7 1 L1 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+          </label>
+
+          <label class="field" style="top:344px">
+            <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="Verification code" placeholder="Enter the code" />
+            <button class="code-action" type="button" id="code-action" aria-label="Send code">
+              <span class="label">Send</span>
+              <span class="spin-wrap" aria-hidden="true"><i></i></span>
+            </button>
+          </label>
+
+          <label class="field" style="top:416px">
+            <input id="password" name="password" type="password" autocomplete="new-password" aria-label="Password" placeholder="Password" />
+          </label>
+
+          <label class="field" style="top:489px">
+            <input id="invite" name="invite" type="text" autocomplete="off" aria-label="Invitation code, optional" placeholder="Invitation Code (Optional)" value="12345" />
+            <button class="clear" type="button" id="clear-invite" aria-label="Clear invitation code">
+              <svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1 1 L7 7 M7 1 L1 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+          </label>
+
+          <ul class="rules">
+            <li>8 to 20 characters</li>
+            <li>Letter, numbers and special characters</li>
+          </ul>
+
+          <button id="signup" class="pill" type="submit">Sign up</button>
+        </form>
+
+        <button class="login" type="button">Log in</button>
+        </section>
+
+        <section id="screen-phone" class="screen" hidden>
+          <button class="field" type="button" style="top:272px" aria-label="Country, China">
+            <span>China</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <label class="field" style="top:344px">
+            <span class="dial">+86</span>
+            <span class="dial-bar" aria-hidden="true"></span>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-label="Phone number" value="17622736143" />
+            <button class="clear" type="button" id="clear-phone" aria-label="Clear phone number">
+              <svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1 1 L7 7 M7 1 L1 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+          </label>
+          <label class="field" style="top:416px">
+            <input id="phone-code" name="phone-code" type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="Verification code" placeholder="Enter the code" />
+            <button class="code-action" type="button" id="phone-send" aria-label="Send code">
+              <span class="label">Send</span>
+              <span class="spin-wrap" aria-hidden="true"><i></i></span>
+            </button>
+          </label>
+          <div class="agree">
+            <label>
+              <input id="agree" type="checkbox" checked />
+              <span class="tick" aria-hidden="true">
+                <svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4 L3.6 6.6 L9 1.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </label>
+            <p>I have read and agreed to the <button class="link" type="button">terms of service</button> and <button class="link" type="button">privacy policy</button>.</p>
+          </div>
+          <button id="phone-login" class="pill" type="button">Log in</button>
+          <div class="or" aria-hidden="true"><span></span>OR<span></span></div>
+          <button id="soc-mail" class="soc" type="button" aria-label="Email"></button>
+          <button id="soc-google" class="soc" type="button" aria-label="Google"></button>
+          <button id="soc-apple" class="soc" type="button" aria-label="Apple"></button>
+        </section>
+
+        <button id="support" class="support" type="button" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 12.8v-.6a7.5 7.5 0 0 1 15 0v.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <rect x="2.8" y="12.2" width="4.2" height="6.6" rx="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <rect x="17" y="12.2" width="4.2" height="6.6" rx="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M19.2 18.6v.7a2.3 2.3 0 0 1-2.3 2.3H12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span>Having trouble logging in? <span class="support-link">Contact support</span></span>
+        </button>
+
+        <div class="mask" id="mask" hidden>
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title" aria-describedby="dlg-body">
+            <h2 id="dlg-title"></h2>
+            <p id="dlg-body"></p>
+            <ul id="dlg-list" hidden></ul>
+            <button id="dlg-ok" type="button">Got it</button>
+          </div>
+        </div>
+
+        <div id="fx"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const stage = document.getElementById("stage");
+    const frame = document.getElementById("frame");
+    const viewport = document.getElementById("viewport");
+    const form = document.getElementById("form");
+    const signup = document.getElementById("signup");
+    const email = document.getElementById("email");
+    const code = document.getElementById("code");
+    const password = document.getElementById("password");
+    const invite = document.getElementById("invite");
+    const clearEmail = document.getElementById("clear-email");
+    const clearInvite = document.getElementById("clear-invite");
+    const codeAction = document.getElementById("code-action");
+    const phone = document.getElementById("phone");
+    const phoneCode = document.getElementById("phone-code");
+    const phoneSend = document.getElementById("phone-send");
+    const phoneLogin = document.getElementById("phone-login");
+    const clearPhone = document.getElementById("clear-phone");
+    const mask = document.getElementById("mask");
+    const dialog = mask.querySelector(".dialog");
+    const dlgTitle = document.getElementById("dlg-title");
+    const dlgBody = document.getElementById("dlg-body");
+    const dlgList = document.getElementById("dlg-list");
+    const dlgOk = document.getElementById("dlg-ok");
+    const fx = document.getElementById("fx");
+
+    const DESIGN_W = 472;
+    const DESIGN_H = 1024;
+
+    let dialogKind = null;
+    let lastFocus = null;
+    let pointer = null;
+
+    function fit() {
+      const scale = Math.min(window.innerWidth / DESIGN_W, window.innerHeight / DESIGN_H);
+      frame.style.width = (DESIGN_W * scale) + "px";
+      frame.style.height = (DESIGN_H * scale) + "px";
+      stage.style.transform = "scale(" + scale + ")";
+    }
+
+    function syncClear(input, button) {
+      button.hidden = input.value.length === 0;
+    }
+
+    function emailProblem() {
+      const value = email.value.trim();
+      if (!value) return "Email is missing";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return "Email format is invalid";
+      return "";
+    }
+
+    function phoneProblem() {
+      const value = phone.value.replace(/\s/g, "");
+      if (!value) return "Phone number is missing";
+      if (!/^\d{6,15}$/.test(value)) return "Phone number is invalid";
+      return "";
+    }
+
+    function openDialog(kind, title, body, items) {
+      dialogKind = kind;
+      lastFocus = document.activeElement;
+      dlgTitle.textContent = title;
+      dlgBody.textContent = body || "";
+      dlgBody.hidden = !body;
+      dlgList.innerHTML = "";
+      if (items && items.length) {
+        items.forEach(function (item) {
+          const li = document.createElement("li");
+          li.textContent = item;
+          dlgList.appendChild(li);
+        });
+        dlgList.hidden = false;
+      } else {
+        dlgList.hidden = true;
+      }
+      mask.hidden = false;
+      dlgOk.focus();
+    }
+
+    function closeDialog() {
+      if (mask.hidden) return;
+      mask.hidden = true;
+      dialogKind = null;
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    }
+
+    function createSender(button, options) {
+      const label = button.querySelector(".label");
+      let phase = "ready";
+      let remain = 60;
+      let timer = null;
+      let delay = null;
+
+      function render() {
+        const loading = phase === "loading";
+        button.classList.toggle("is-loading", loading);
+        button.disabled = loading || phase === "counting";
+        button.setAttribute("aria-busy", loading ? "true" : "false");
+        if (phase === "counting") {
+          label.textContent = String(remain);
+          button.setAttribute("aria-label", remain + " seconds remaining");
+        } else if (phase === "again") {
+          label.textContent = "Send again";
+          button.setAttribute("aria-label", "Send again");
+        } else if (loading) {
+          button.setAttribute("aria-label", "Sending");
+        } else {
+          label.textContent = "Send";
+          button.setAttribute("aria-label", "Send code");
+        }
+      }
+
+      function beginCountdown() {
+        phase = "counting";
+        remain = 60;
+        clearInterval(timer);
+        render();
+        timer = setInterval(function () {
+          remain -= 1;
+          if (remain <= 0) {
+            clearInterval(timer);
+            timer = null;
+            phase = "again";
+          }
+          render();
+        }, 1000);
+      }
+
+      button.addEventListener("click", function () {
+        if (phase === "loading" || phase === "counting") return;
+        const problem = options.problem();
+        if (problem) {
+          openDialog("form", "Missing information", options.missingBody, [problem]);
+          return;
+        }
+        phase = "loading";
+        render();
+        const wait = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 420 : 1100;
+        clearTimeout(delay);
+        delay = window.setTimeout(function () {
+          beginCountdown();
+          openDialog("sent", options.sentTitle, options.sentBody);
+        }, wait);
+      });
+      render();
+    }
+
+    function showScreen(name) {
+      document.getElementById("screen-gate").hidden = name !== "gate";
+      document.getElementById("screen-email").hidden = name !== "email";
+      document.getElementById("screen-phone").hidden = name !== "phone";
+      document.getElementById("back").hidden = name === "gate";
+      document.getElementById("support").hidden = name === "gate";
+      document.querySelectorAll(".email-status").forEach(function (el) { el.hidden = name === "phone"; });
+      document.querySelectorAll(".phone-status").forEach(function (el) { el.hidden = name !== "phone"; });
+      if (!mask.hidden) closeDialog();
+    }
+
+    function passwordIssues(value) {
+      const issues = [];
+      const length = Array.from(value).length;
+      if (length < 8 || length > 20) issues.push("Be 8–20 characters long");
+      const hasLetter = /[A-Za-z]/.test(value);
+      const hasNumber = /[0-9]/.test(value);
+      const hasSpecial = /[^A-Za-z0-9]/.test(value);
+      if (!hasLetter || !hasNumber || !hasSpecial) {
+        issues.push("Include letters, numbers, and special characters");
+      }
+      return issues;
+    }
+
+    function signupProblems() {
+      const missing = [];
+      const emailValue = email.value.trim();
+      const codeValue = code.value.trim();
+      const passwordValue = password.value;
+      if (!emailValue) missing.push("Email");
+      if (!codeValue) missing.push("Verification code");
+      if (!passwordValue) missing.push("Password");
+      return {
+        missing: missing,
+        emailInvalid: !!emailValue && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue),
+        passwordRules: passwordValue ? passwordIssues(passwordValue) : []
+      };
+    }
+
+    function burst(clientX, clientY) {
+      const rect = stage.getBoundingClientRect();
+      const scale = rect.width / DESIGN_W;
+      const x = (clientX - rect.left) / scale;
+      const y = (clientY - rect.top) / scale;
+      ["soft", "ring"].forEach(function (kind, index) {
+        const node = document.createElement("span");
+        node.className = "burst" + (kind === "soft" ? " soft" : "");
+        node.style.left = x + "px";
+        node.style.top = y + "px";
+        if (index === 1) node.style.animationDelay = "40ms";
+        fx.appendChild(node);
+        node.addEventListener("animationend", function () { node.remove(); });
+      });
+    }
+
+    function submitSignup(event) {
+      event.preventDefault();
+      const rect = signup.getBoundingClientRect();
+      const x = pointer ? pointer.x : rect.left + rect.width / 2;
+      const y = pointer ? pointer.y : rect.top + rect.height / 2;
+      pointer = null;
+      burst(x, y);
+      const problems = signupProblems();
+      window.setTimeout(function () {
+        if (problems.missing.length || problems.emailInvalid) {
+          const items = problems.missing.slice();
+          if (problems.emailInvalid) items.unshift("Email");
+          openDialog("form", "Missing information", "Please enter the following to continue:", items);
+          return;
+        }
+        if (problems.passwordRules.length) {
+          openDialog("form", "Invalid password", "Your password must meet the following requirements:", problems.passwordRules);
+          return;
+        }
+        openDialog("done", "Signed up", "Your account has been created.");
+      }, 160);
+    }
+
+    email.addEventListener("input", function () { syncClear(email, clearEmail); });
+    invite.addEventListener("input", function () { syncClear(invite, clearInvite); });
+    clearEmail.addEventListener("click", function () {
+      email.value = "";
+      syncClear(email, clearEmail);
+      email.focus();
+    });
+    clearInvite.addEventListener("click", function () {
+      invite.value = "";
+      syncClear(invite, clearInvite);
+      invite.focus();
+    });
+
+    createSender(codeAction, {
+      problem: emailProblem,
+      missingBody: "Enter your email before sending the code.",
+      sentTitle: "Code sent!",
+      sentBody: "If you haven't received it, please check your spam folder or request a new code."
+    });
+    createSender(phoneSend, {
+      problem: phoneProblem,
+      missingBody: "Enter your phone number before sending the code.",
+      sentTitle: "Code sent!",
+      sentBody: "If you haven't received it, please request a new code."
+    });
+
+    document.getElementById("go-email").addEventListener("click", function () { showScreen("email"); });
+    document.getElementById("go-phone").addEventListener("click", function () { showScreen("phone"); });
+    document.getElementById("back").addEventListener("click", function () { showScreen("gate"); });
+    document.getElementById("soc-mail").addEventListener("click", function () { showScreen("email"); });
+    document.getElementById("soc-google").addEventListener("click", function () {
+      openDialog("form", "Google", "Google sign-in isn't available in this preview.");
+    });
+    document.getElementById("soc-apple").addEventListener("click", function () {
+      openDialog("form", "Apple", "Apple sign-in isn't available in this preview.");
+    });
+
+    phone.addEventListener("input", function () { syncClear(phone, clearPhone); });
+    clearPhone.addEventListener("click", function () {
+      phone.value = "";
+      syncClear(phone, clearPhone);
+      phone.focus();
+    });
+    document.querySelectorAll(".link").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      });
+    });
+
+    phoneLogin.addEventListener("pointerdown", function (event) {
+      pointer = { x: event.clientX, y: event.clientY };
+    });
+    phoneLogin.addEventListener("click", function () {
+      const rect = phoneLogin.getBoundingClientRect();
+      burst(pointer ? pointer.x : rect.left + rect.width / 2, pointer ? pointer.y : rect.top + rect.height / 2);
+      pointer = null;
+      window.setTimeout(function () {
+        if (!phoneCode.value.trim()) {
+          openDialog("form", "Verification code needed", "Please enter the verification code.");
+          return;
+        }
+        openDialog("done", "Logged in", "You're logged in with this phone number.");
+      }, 160);
+    });
+
+    signup.addEventListener("pointerdown", function (event) {
+      pointer = { x: event.clientX, y: event.clientY };
+    });
+    form.addEventListener("submit", submitSignup);
+
+    mask.addEventListener("click", function (event) {
+      if (event.target === mask) closeDialog();
+    });
+    dialog.addEventListener("click", function (event) { event.stopPropagation(); });
+    dlgOk.addEventListener("click", closeDialog);
+    viewport.addEventListener("click", function (event) {
+      if (!mask.hidden && !frame.contains(event.target)) closeDialog();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !mask.hidden) closeDialog();
+    });
+
+    syncClear(email, clearEmail);
+    syncClear(invite, clearInvite);
+    syncClear(phone, clearPhone);
+    showScreen("gate");
+    fit();
+    window.addEventListener("resize", fit);
+  </script>
+</body>
+</html>
